@@ -1,6 +1,6 @@
 # Copilot icin skill paketi
 
-47 skill. Her biri `skills/<ad>/SKILL.md` (Copilot'un bekledigi Agent Skills formati).
+`coding` dali: 32 skill, yazilim gelistirme skill'leri ve humanizer. Tamami (47) `main` dalinda. Her biri `skills/<ad>/SKILL.md` (Copilot'un bekledigi Agent Skills formati).
 
 ## Kurulum (Windows, kisisel skill'ler)
 
@@ -33,3 +33,9 @@ Tek bir proje icin istenirse ayni klasorler reponun `.github/skills/` altina kon
   araclara bagli, bir kismi Anthropic lisansli.
 - `debug-issue`, `explore-codebase`, `refactor-safely`, `review-changes`: baska bir kod grafigi aracinin
   komutlarini cagiriyorlar ve SKILL.md formatinda degiller; Copilot'ta calismazlar.
+
+## `coding` dalinda olmayanlar
+
+Yazilimla ilgisi olmayanlar `main`'de kaldi: academic-paper, academic-paper-reviewer, academic-pipeline,
+deep-research, asher-grad-essays, ataturk-soylev, avoid-ai-writing, banner-design, book-to-skill, brand, design,
+design-system, slides, ui-ux-pro-max, find-skills.
