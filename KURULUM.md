@@ -1,6 +1,6 @@
 # Copilot icin skill paketi
 
-46 skill. Her biri `skills/<ad>/SKILL.md` (Copilot'un bekledigi Agent Skills formati).
+47 skill. Her biri `skills/<ad>/SKILL.md` (Copilot'un bekledigi Agent Skills formati).
 
 ## Kurulum (Windows, kisisel skill'ler)
 
@@ -24,10 +24,12 @@ Tek bir proje icin istenirse ayni klasorler reponun `.github/skills/` altina kon
   calistirilmadan once IT politikasina uygunluk kontrol edilmeli.
 - book-to-skill'e Copilot icin zorunlu baslik (name, description) eklendi; icerik ayni.
 
+- `reverse-engineer-anything`: tersine muhendislik (REA) araclarina dayanir; banka bilgisayarinda kullanmadan once
+  IT politikasina bakilmali.
+
 ## Pakete alinmayanlar
 
 - `synced/`: claude.ai'nin kendi skill'leri (tarayici, bilgisayar kullanimi, docx/pdf/pptx/xlsx). Claude'a ozel
   araclara bagli, bir kismi Anthropic lisansli.
 - `debug-issue`, `explore-codebase`, `refactor-safely`, `review-changes`: baska bir kod grafigi aracinin
   komutlarini cagiriyorlar ve SKILL.md formatinda degiller; Copilot'ta calismazlar.
-- `reverse-engineer-anything`: tersine muhendislik araclari; banka bilgisayarinda politika riski. Istenirse eklenir.

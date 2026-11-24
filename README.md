@@ -1,6 +1,6 @@
 # alper-skills
 
-Agent skills (SKILL.md format) for GitHub Copilot and Claude Code: 46 skills under `skills/`.
+Agent skills (SKILL.md format) for GitHub Copilot and Claude Code: 47 skills under `skills/`.
 
 Install for Copilot (Windows): copy the folders in `skills/` to `C:\Users\<user>\.copilot\skills\` and restart
 VS Code. Details and the list of what was left out: `KURULUM.md`.
