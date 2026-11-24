@@ -39,3 +39,13 @@ Tek bir proje icin istenirse ayni klasorler reponun `.github/skills/` altina kon
 Yazilimla ilgisi olmayanlar `main`'de kaldi: academic-paper, academic-paper-reviewer, academic-pipeline,
 deep-research, asher-grad-essays, ataturk-soylev, avoid-ai-writing, banner-design, book-to-skill, brand, design,
 design-system, slides, ui-ux-pro-max, find-skills.
+
+## Genel kurallar (copilot-instructions.md)
+
+`instructions/copilot-instructions.md`, `~/.claude/CLAUDE.md`'deki kisisel kurallarin Copilot icin kopyasi: commit
+mesajinda AI imzasi yok, emoji / em dash / "â" yok, e-posta imzasi, yazim kurallari, kodlama kurallari
+(karpathy-guidelines, ponytail, grilling), SQL Server, .cursorignore, PDF tablolari. Bu makineye ozel kisimlar
+(Python venv yolu, CodeGraph, Remote Control, RTK) cikarildi.
+
+Kurulum: dosyayi `C:\Users\<kullanici>\.copilot\copilot-instructions.md` olarak kopyalayin; VS Code'u yeniden
+baslatin. Her projede gecerli olur. Bu klasor Settings Sync ile tasinmaz, her bilgisayara ayri kopyalanir.
