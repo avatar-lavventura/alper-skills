@@ -1,0 +1,33 @@
+# Copilot icin skill paketi
+
+46 skill. Her biri `skills/<ad>/SKILL.md` (Copilot'un bekledigi Agent Skills formati).
+
+## Kurulum (Windows, kisisel skill'ler)
+
+1. Zip'i acin.
+2. `skills` klasorunun icindekileri su klasore kopyalayin (yoksa olusturun):
+   `C:\Users\<kullanici>\.copilot\skills\`
+   Sonuc: `C:\Users\<kullanici>\.copilot\skills\grilling\SKILL.md`, `...\humanizer\SKILL.md` ...
+3. VS Code'u yeniden baslatin. Copilot Chat'te agent modunda skill'ler aciklamalarina gore kendiliginden yuklenir;
+   adini yazarak da istenebilir ("grilling skill'ini kullan").
+4. Gorunmezse VS Code ayarlarinda `chat.useAgentSkills` acik olmali (eski surumlerde varsayilan kapali).
+
+Tek bir proje icin istenirse ayni klasorler reponun `.github/skills/` altina konur.
+
+## Bilinmesi gerekenler
+
+- Bazi skill'ler Claude Code'a ozel araclardan bahseder (alt ajan, Skill araci, plugin komutlari:
+  superpowers ve ponytail ailesi). Copilot'ta talimat metni olarak yine ise yarar, ama o araclari cagiran
+  adimlar calismaz.
+- Script iceren skill'ler: avoid-ai-writing, book-to-skill, brainstorming, brand, design, design-system,
+  systematic-debugging, ui-styling, ui-ux-pro-max, writing-skills (Python/JS/shell). Banka bilgisayarinda
+  calistirilmadan once IT politikasina uygunluk kontrol edilmeli.
+- book-to-skill'e Copilot icin zorunlu baslik (name, description) eklendi; icerik ayni.
+
+## Pakete alinmayanlar
+
+- `synced/`: claude.ai'nin kendi skill'leri (tarayici, bilgisayar kullanimi, docx/pdf/pptx/xlsx). Claude'a ozel
+  araclara bagli, bir kismi Anthropic lisansli.
+- `debug-issue`, `explore-codebase`, `refactor-safely`, `review-changes`: baska bir kod grafigi aracinin
+  komutlarini cagiriyorlar ve SKILL.md formatinda degiller; Copilot'ta calismazlar.
+- `reverse-engineer-anything`: tersine muhendislik araclari; banka bilgisayarinda politika riski. Istenirse eklenir.
