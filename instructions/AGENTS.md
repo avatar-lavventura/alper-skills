@@ -1,5 +1,7 @@
 # Global User Preferences
 
+Shared by Claude Code (imported from `~/.claude/CLAUDE.md`) and Copilot CLI (loaded through `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`). Edit only this file; tool-specific additions live in each tool's own config.
+
 ## Git Commits
 - Never add a `Co-Authored-By: Claude ...` trailer to commit messages. No AI attribution lines of any kind.
 - Commit message format (https://chris.beams.io/posts/git-commit). Check every message against these rules before using it:
@@ -36,7 +38,7 @@ iyi çalışmalar,
 ## Working Directory Scope
 
 - Use the git repository root as the project boundary. All files within the git root are in scope for reads and writes.
-- Never write, edit, or delete any file above the git repository root. The only exception is `~/.copilot/` (global Copilot config), which may be modified when explicitly managing Copilot settings, instructions or skills.
+- Never write, edit, or delete any file above the git repository root. The only exceptions are `~/.claude/` and `~/.copilot/` (global Claude Code and Copilot config), which may be modified when explicitly managing settings, instructions, skills or memory.
 - When searching for code, running tools, or resolving paths, scope all operations to the git repository root and its subdirectories.
 
 ## Writing Guidelines (Markdown Reports and Prose)

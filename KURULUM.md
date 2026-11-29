@@ -34,16 +34,32 @@ Tek bir proje icin istenirse ayni klasorler reponun `.github/skills/` altina kon
 - `debug-issue`, `explore-codebase`, `refactor-safely`, `review-changes`: baska bir kod grafigi aracinin
   komutlarini cagiriyorlar ve SKILL.md formatinda degiller; Copilot'ta calismazlar.
 
-## Genel kurallar (copilot-instructions.md)
+## Genel kurallar (instructions/AGENTS.md)
 
-`instructions/copilot-instructions.md`, `~/.claude/CLAUDE.md`'deki kisisel kurallarin Copilot icin kopyasi: commit
-mesajinda AI imzasi yok, emoji / em dash / "â" yok, e-posta imzasi, yazim kurallari, kodlama kurallari
-(karpathy-guidelines, ponytail, grilling), SQL Server, .cursorignore, PDF tablolari. Bu makineye ozel kisimlar
-(Python venv yolu, Remote Control, RTK) cikarildi. Kod arama kurallari ve CodeGraph bolumu (once MCP araci,
-`projectPath` ile) eklendi; CodeGraph kurulumu ve sorun giderme `mcp/README.md`'de.
+`instructions/AGENTS.md` Claude Code ve Copilot CLI'nin ortak kurallari: commit mesaji formati ve AI imzasi yok,
+emoji / em dash / "a sapkasi" yok, e-posta imzasi, yazim kurallari, kodlama kurallari (karpathy-guidelines, ponytail,
+grilling, dogrulama, once plan), SQL Server, .cursorignore, PDF tablolari, kod arama ve CodeGraph. Tek kaynak budur;
+kurallar sadece burada degistirilir.
 
-Kurulum: dosyayi `C:\Users\<kullanici>\.copilot\copilot-instructions.md` olarak kopyalayin; VS Code'u yeniden
-baslatin.
+- Claude Code (bu makine): `~/.claude/CLAUDE.md` dosyayi `@~/odea/alper-skills/instructions/AGENTS.md` satiriyla
+  ice aktarir. Claude'a ozel kisimlar (skill adlari, venv, Remote Control, RTK) sadece orada kalir.
+- Copilot CLI (Windows): repoyu klonlayin, `coding` dalinda tutun ve bir kez su komutu calistirin:
+  `setx COPILOT_CUSTOM_INSTRUCTIONS_DIRS "C:\path\to\alper-skills\instructions"`. Yeni terminalde Copilot
+  `AGENTS.md`'yi oradan okur; guncellemek icin `git pull` yeterli. Eskiden kopyalanan
+  `C:\Users\<kullanici>\.copilot\copilot-instructions.md` varsa silin, yoksa kurallar iki kez yuklenir.
+- Dal `main`'e gecerse bu dosya orada olmadigi icin iki arac da kurallari kaybeder; `coding`'de kalin.
+
+## Copilot'u baslatma (copilot.ps1)
+
+`copilot.ps1`, `copilot` komutunu sadece okuyan arama ve test komutlarina (rg, codegraph, git status/diff/log/show,
+pytest, ls, cat) izin verilmis olarak calistirir; `rm` ve `Remove-Item` yasak. PowerShell profiline
+(`notepad $PROFILE`) bir satir ekleyin: `. C:\path\to\alper-skills\copilot.ps1`.
+
+## CodeGraph indeksini guncel tutma
+
+`scripts\install-codegraph-hooks.ps1 C:\path\to\odea`: `.codegraph` indeksi olan her repoya `post-merge` ve
+`post-checkout` hook'u kurar; `git pull` ve dal degisiminden sonra `codegraph sync` arka planda calisir. Her bilgisayarda
+bir kez, yeni bir repo klonlayinca tekrar calistirin. Copilot acikken degisiklikleri zaten CodeGraph'in kendi izleyicisi yakalar.
 
 ## Agent'lar (Copilot CLI)
 
@@ -54,4 +70,4 @@ Kurulum: `C:\Users\<kullanici>\.copilot\agents\` klasorune kopyalayin. Copilot C
 ## Repo talimatlari
 
 Copilot CLI reponun kokundeki `CLAUDE.md`, `AGENTS.md` ve `.github/copilot-instructions.md` dosyalarini okur. odea
-altindaki repolarin hepsinde `CLAUDE.md` var (yapi, test komutlari, dokunulmayacak yerler); ayrica dosya gerekmez. Her projede gecerli olur. Bu klasor Settings Sync ile tasinmaz, her bilgisayara ayri kopyalanir.
+altindaki repolarin `CLAUDE.md`'si yapiyi, test komutlarini ve dokunulmayacak yerleri anlatir; ayrica dosya gerekmez.
