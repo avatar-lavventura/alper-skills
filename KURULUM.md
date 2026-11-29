@@ -45,7 +45,19 @@ design-system, slides, ui-ux-pro-max, find-skills.
 `instructions/copilot-instructions.md`, `~/.claude/CLAUDE.md`'deki kisisel kurallarin Copilot icin kopyasi: commit
 mesajinda AI imzasi yok, emoji / em dash / "â" yok, e-posta imzasi, yazim kurallari, kodlama kurallari
 (karpathy-guidelines, ponytail, grilling), SQL Server, .cursorignore, PDF tablolari. Bu makineye ozel kisimlar
-(Python venv yolu, CodeGraph, Remote Control, RTK) cikarildi.
+(Python venv yolu, Remote Control, RTK) cikarildi. Kod arama kurallari ve CodeGraph bolumu (once MCP araci,
+`projectPath` ile) eklendi; CodeGraph kurulumu ve sorun giderme `mcp/README.md`'de.
 
 Kurulum: dosyayi `C:\Users\<kullanici>\.copilot\copilot-instructions.md` olarak kopyalayin; VS Code'u yeniden
-baslatin. Her projede gecerli olur. Bu klasor Settings Sync ile tasinmaz, her bilgisayara ayri kopyalanir.
+baslatin.
+
+## Agent'lar (Copilot CLI)
+
+`agents/arastirmaci.agent.md`: sadece okuyan arastirmaci agent (once CodeGraph, sonra rg; kisa ozet ve `dosya:satir`).
+Kurulum: `C:\Users\<kullanici>\.copilot\agents\` klasorune kopyalayin. Copilot CLI'da `/agent` ile secilir ya da
+"arastirmaci agent'i ile X'i bul" diye istenir.
+
+## Repo talimatlari
+
+Copilot CLI reponun kokundeki `CLAUDE.md`, `AGENTS.md` ve `.github/copilot-instructions.md` dosyalarini okur. odea
+altindaki repolarin hepsinde `CLAUDE.md` var (yapi, test komutlari, dokunulmayacak yerler); ayrica dosya gerekmez. Her projede gecerli olur. Bu klasor Settings Sync ile tasinmaz, her bilgisayara ayri kopyalanir.

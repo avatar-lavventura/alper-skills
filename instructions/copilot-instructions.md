@@ -53,6 +53,9 @@ When writing prose in any markdown file, apply these principles by default witho
 - Always choose the simplest, most efficient solution with the least code (the `ponytail` skill's rules).
 - Before implementing any new feature or design change, use the `grilling` skill and reach a shared understanding first. Skip it for bug fixes, small edits, and tasks where I gave exact instructions.
 - Write Python that someone with basic Python can read: use a named `def` instead of `lambda` (except trivial `key=` arguments), pass long argument lists by keyword, and prefer a plain loop over a dense chained expression.
+- Read the repo's `CLAUDE.md` / `AGENTS.md` first: it lists the layout, the test commands and what not to touch.
+- Verify before you say done: after a code change, run the tests or the script it affects (the commands are in the repo's `CLAUDE.md`) and show the output. If you cannot run it (no data, no database), say so plainly instead of claiming it works.
+- For a change that touches more than one or two files, first find the relevant code, write a short plan (files, what changes, how you will verify) and wait for approval.
 
 ## SQL Server Query Guidelines
 
@@ -62,7 +65,7 @@ When writing prose in any markdown file, apply these principles by default witho
 
 - At the start of any session, check for a `.cursorignore` file at the git repository root.
 - Treat patterns in `.cursorignore` as the intended scope of work: do not read, explore, or modify files and directories that `.cursorignore` excludes, just as Cursor would skip them.
-- Patterns prefixed with `!` are explicitly included — focus exploration and edits on those paths.
+- Patterns prefixed with `!` are explicitly included; focus exploration and edits on those paths.
 - This applies to code search, file reads, and any modifications. If a file is outside the `.cursorignore`-defined scope, do not touch it unless the user explicitly asks.
 
 ## Markdown Tables for PDF (pandoc/xelatex)
@@ -85,11 +88,18 @@ For Markdown built to PDF with pandoc/xelatex, skip pipe tables (`| ... |`). The
 
 Column letters: `l` left, `c` center (numbers), `r` right.
 
+## Searching the Codebase
+
+- Before answering any question about code, search first, then open and read the files you found. Never answer from memory or guess file contents.
+- If a search finds nothing, retry with other names, synonyms, case-insensitive search (`rg -i`), partial words, and file globs (`rg -g '*.sql'`). Try at least three variations before saying something does not exist.
+- Before changing a function, find every caller and consumer and read them.
+- Read whole relevant files, not only the matching lines.
+
 ## CodeGraph
 
-In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
+In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), call it FIRST, before rg/grep/find or reading files, for any question about how code works or where something is:
 
-- **MCP tool** (when the `codegraph` MCP server is configured): `codegraph_explore` answers most code questions in one call: the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source.
-- **Shell** (always works when codegraph is installed): `codegraph explore "<symbol names or question>"` prints the same output.
+- **MCP tool** (when the `codegraph` MCP server is configured): `codegraph_explore` answers most code questions in one call: the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. Always pass `projectPath` as the absolute path of the repo root; the server may start outside the repo and returns nothing without it. Treat the source it returns as already read; do not reopen those files.
+- **Shell** (always works when codegraph is installed): `codegraph explore "<symbol names or question>"`, run from the repo root, prints the same output. Use it when the MCP tool is not available.
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely; indexing is the user's decision.
