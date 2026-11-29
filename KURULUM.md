@@ -44,16 +44,19 @@ design-system, slides, ui-ux-pro-max, find-skills.
 
 `instructions/AGENTS.md` Claude Code ve Copilot CLI'nin ortak kurallari: commit mesaji formati ve AI imzasi yok,
 emoji / em dash / "a sapkasi" yok, e-posta imzasi, yazim kurallari, kodlama kurallari (karpathy-guidelines, ponytail,
-grilling, dogrulama, once plan), SQL Server, .cursorignore, PDF tablolari, kod arama ve CodeGraph. Tek kaynak budur;
+grilling, dogrulama, once plan), SQL Server, PDF tablolari, kod arama ve CodeGraph. Tek kaynak budur;
 kurallar sadece burada degistirilir.
 
 - Claude Code (bu makine): `~/.claude/CLAUDE.md` dosyayi `@~/odea/alper-skills/instructions/AGENTS.md` satiriyla
   ice aktarir. Claude'a ozel kisimlar (skill adlari, venv, Remote Control, RTK) sadece orada kalir.
-- Copilot CLI (Windows): repoyu klonlayin, `coding` dalinda tutun ve bir kez su komutu calistirin:
+- Copilot CLI (Windows): repoyu klonlayin (dosya `main` ve `coding` dallarinin ikisinde de var) ve bir kez su komutu calistirin:
   `setx COPILOT_CUSTOM_INSTRUCTIONS_DIRS "C:\path\to\alper-skills\instructions"`. Yeni terminalde Copilot
   `AGENTS.md`'yi oradan okur; guncellemek icin `git pull` yeterli. Eskiden kopyalanan
   `C:\Users\<kullanici>\.copilot\copilot-instructions.md` varsa silin, yoksa kurallar iki kez yuklenir.
-- Dal `main`'e gecerse bu dosya orada olmadigi icin iki arac da kurallari kaybeder; `coding`'de kalin.
+  `setx` degiskeni kalici yazar (PowerShell, cmd, VS Code terminali); profile koymayin, her acilista tekrar yazar.
+  Profil tercih edilirse `setx` yerine `$PROFILE`'a su satir eklenir (sadece PowerShell oturumlari, kayit defterine
+  dokunmaz, acilan oturumda hemen gecerli): `$env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS = "C:\path\to\alper-skills\instructions"`.
+  Ikisinden biri yeter. Kontrol: yeni terminalde `echo $env:COPILOT_CUSTOM_INSTRUCTIONS_DIRS` klasor yolunu yazar.
 
 ## Copilot'u baslatma (copilot.ps1)
 

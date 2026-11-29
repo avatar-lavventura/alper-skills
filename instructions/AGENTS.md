@@ -69,13 +69,6 @@ When writing prose in any markdown file, apply these principles by default witho
 
 - When writing SQL Server queries, prefer `SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;` once at the start of the session/script over adding `WITH (NOLOCK)` to each table individually. The isolation level setting applies dirty-read behavior to every table used in that session automatically.
 
-## .cursorignore Respect
-
-- At the start of any session, check for a `.cursorignore` file at the git repository root.
-- Treat patterns in `.cursorignore` as the intended scope of work: do not read, explore, or modify files and directories that `.cursorignore` excludes, just as Cursor would skip them.
-- Patterns prefixed with `!` are explicitly included; focus exploration and edits on those paths.
-- This applies to code search, file reads, and any modifications. If a file is outside the `.cursorignore`-defined scope, do not touch it unless the user explicitly asks.
-
 ## Markdown Tables for PDF (pandoc/xelatex)
 
 For Markdown built to PDF with pandoc/xelatex, skip pipe tables (`| ... |`). They leave ugly gaps. Use a raw LaTeX block instead:
