@@ -60,6 +60,23 @@ kurallar sadece burada degistirilir.
 `copilot.ps1`, `copilot` komutunu sadece okuyan arama ve test komutlarina (rg, codegraph, git status/diff/log/show,
 pytest, ls, cat) izin verilmis olarak calistirir; `rm` ve `Remove-Item` yasak. PowerShell profiline
 (`notepad $PROFILE`) bir satir ekleyin: `. C:\path\to\alper-skills\copilot.ps1`.
+`--no-remote` ile de baslatir: oturum tarayicidan (github.com, GitHub Mobile) yonetilemez.
+
+## Oturumlarin GitHub'a gitmesini kapatma
+
+Copilot CLI oturumlari varsayilan olarak GitHub hesabina senkronlanir ve github.com'da gorunur (yazilan her sey ve
+okunan dosya icerikleri dahil). Kapatmak icin `C:\Users\<kullanici>\.copilot\settings.json` dosyasina ekleyin:
+
+```json
+{
+  "remoteExport": false,
+  "remoteSessions": false
+}
+```
+
+`remoteExport` senkronu, `remoteSessions` tarayicidan yonetmeyi kapatir. Business/Enterprise lisansinda asil karar
+yoneticinin "Store local sessions in the Cloud" politikasindadir; kapaliysa CLI "Disabled by policy" gosterir.
+Daha once senkronlanan oturumlar github.com'da kalir, oradan silinmeli.
 
 ## CodeGraph indeksini guncel tutma
 

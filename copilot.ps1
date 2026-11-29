@@ -20,5 +20,6 @@ function copilot {
         --allow-tool 'shell(Select-String)' `
         --deny-tool 'shell(rm)' `
         --deny-tool 'shell(Remove-Item)' `
+        --no-remote `
         @args
 }
