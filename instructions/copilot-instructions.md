@@ -2,6 +2,12 @@
 
 ## Git Commits
 - Never add a `Co-Authored-By: Claude ...` trailer to commit messages. No AI attribution lines of any kind.
+- Commit message format (https://chris.beams.io/posts/git-commit). Check every message against these rules before using it:
+  - `<subject line>`, a blank line, then `<body>`. Omit the body if the subject says enough.
+  - Subject: at most 50 characters, capitalized, no period at the end, imperative mood ("Fix", "Add", "Update", "Remove"; in Turkish "Duzelt", "Ekle", "Guncelle", "Kaldir"). It completes "If applied, this commit will <subject line>".
+  - Body: wrap at 72 characters; explain what changed and why, not how; separate paragraphs with blank lines; bullet points are fine.
+  - Optional references at the end: `Resolves: #123`, `See also: #456, #789`.
+  - The repo's own conventions still apply: message language (Turkish ASCII where the repo says so) and an area prefix such as `cold_start: Fix ...` (capitalize the word after the prefix; the prefix counts toward the 50 characters).
 
 ## Communication Style
 
